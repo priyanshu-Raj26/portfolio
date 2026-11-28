@@ -47,6 +47,7 @@ export default function PhotoImage({
       height={photo.height}
       sizes={sizes}
       priority={priority}
+      fetchPriority={priority ? "high" : "auto"}
       placeholder="blur"
       blurDataURL={photo.blurDataURL}
     />

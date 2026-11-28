@@ -3,8 +3,7 @@ import {
   Anton,
   Instrument_Serif,
   Inter,
-  JetBrains_Mono,
-  Michroma
+  JetBrains_Mono
 } from "next/font/google";
 import "../styles/globals.scss";
 
@@ -29,18 +28,12 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
-  preload: true
+  weight: ["400", "500"],
+  preload: false
 });
 
 const jetBrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  display: "swap",
-  preload: false
-});
-
-const michroma = Michroma({
-  variable: "--font-michroma",
   subsets: ["latin"],
   display: "swap",
   weight: "400",
@@ -68,7 +61,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${instrumentSerif.variable} ${inter.variable} ${jetBrainsMono.variable} ${michroma.variable}`}
+      className={`${anton.variable} ${instrumentSerif.variable} ${inter.variable} ${jetBrainsMono.variable}`}
     >
       <body>{children}</body>
     </html>

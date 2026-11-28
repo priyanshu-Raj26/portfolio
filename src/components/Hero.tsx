@@ -71,7 +71,7 @@ export default function Hero() {
           <PhotoImage
             name="hero"
             priority
-            sizes="(max-width: 760px) 78vw, 42vw"
+            sizes="(max-width: 767px) min(80vw, 26rem), (max-width: 1280px) 42vw, 36vw"
             className={styles.portraitPhoto}
           />
           <span className={styles.frameCorner} aria-hidden="true" />

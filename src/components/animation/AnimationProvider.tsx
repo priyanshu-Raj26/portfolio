@@ -10,6 +10,7 @@ import {
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "../../lib/gsap";
 import { MotionContext } from "./MotionContext";
+import MotionToggle from "./MotionToggle";
 
 const MOTION_STORAGE_KEY = "portfolio-motion-off";
 
@@ -116,6 +117,7 @@ export default function AnimationProvider({
   return (
     <MotionContext.Provider value={contextValue}>
       {children}
+      <MotionToggle />
     </MotionContext.Provider>
   );
 }

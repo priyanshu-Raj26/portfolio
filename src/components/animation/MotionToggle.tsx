@@ -17,7 +17,8 @@ export default function MotionToggle() {
       disabled={!ready}
       onClick={toggleMotion}
     >
-      Motion / {motionOff ? "Off" : "On"}
+      <span className={styles.icon} aria-hidden="true" />
+      Motion {motionOff ? "Off" : "On"}
       {reducedMotion && (
         <span id="motion-system-preference" className={styles.srOnly}>
           System reduced-motion preference is active.

@@ -23,7 +23,7 @@ function DsaStats() {
   }
 
   return (
-    <div className={styles.dsaPanel} id="dsa">
+    <div className={styles.dsaPanel} id="dsa" tabIndex={-1}>
       <div className={styles.dsaPanelHeader}>
         <div>
           <p className={sectionLabelStyles.infoLabel}>
@@ -71,7 +71,7 @@ export default function Skills() {
         payoff="Proof in practice."
       />
       <div className={styles.ascentGrid}>
-        <div className={styles.skillsColumn} id="skills">
+        <div className={styles.skillsColumn} id="skills" tabIndex={-1}>
           <div className={styles.staircaseLine} aria-hidden="true" />
           {skillGroups.map((group, index) => (
             <article

@@ -15,6 +15,7 @@ export default function Horizon() {
       id="career-vision"
       data-section="horizon"
       className={styles.section}
+      tabIndex={-1}
       aria-labelledby="horizon-title"
     >
       <div className={styles.horizonBackdrop} aria-hidden="true" />

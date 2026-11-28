@@ -12,6 +12,7 @@ export default function Projects() {
       id="projects"
       data-section="artifacts"
       className={styles.section}
+      tabIndex={-1}
       aria-labelledby="artifacts-title"
     >
       <SectionLabel

@@ -1,4 +1,5 @@
 import { profile } from "../content";
+import MotionToggle from "./animation/MotionToggle";
 import StatusDot from "./shared/StatusDot";
 import styles from "./footer.module.scss";
 
@@ -13,6 +14,7 @@ export default function Footer() {
         <StatusDot />
         STATUS / {profile.availability[0]}
       </p>
+      <MotionToggle />
       <a href="#main-content">Back to top ↑</a>
     </footer>
   );

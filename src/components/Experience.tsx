@@ -48,6 +48,7 @@ export default function Experience() {
       id="experience"
       data-section="experience"
       className={styles.experienceList}
+      tabIndex={-1}
     >
       {experience.map((entry) => (
         <ExperienceCard

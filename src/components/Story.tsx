@@ -9,6 +9,7 @@ export default function Story() {
       id="about"
       data-section="noise"
       className={styles.section}
+      tabIndex={-1}
       aria-labelledby="story-title"
     >
       <SectionLabel

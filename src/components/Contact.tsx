@@ -25,6 +25,7 @@ export default function Contact() {
       id="contact"
       data-section="deploy"
       className={styles.section}
+      tabIndex={-1}
       aria-labelledby="contact-title"
     >
       <SectionLabel

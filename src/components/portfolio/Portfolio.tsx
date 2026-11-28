@@ -14,7 +14,7 @@ export default function Portfolio() {
   return (
     <>
       <Header />
-      <main id="main-content" className={styles.main}>
+      <main id="main-content" className={styles.main} tabIndex={-1}>
         <div className={styles.content}>
           <Hero />
           <Story />

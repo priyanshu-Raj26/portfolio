@@ -5,6 +5,8 @@ import {
   Inter,
   JetBrains_Mono
 } from "next/font/google";
+import AnimationProvider from "../components/animation/AnimationProvider";
+import "lenis/dist/lenis.css";
 import "../styles/globals.scss";
 
 const anton = Anton({
@@ -61,9 +63,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-motion="off"
       className={`${anton.variable} ${instrumentSerif.variable} ${inter.variable} ${jetBrainsMono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <AnimationProvider>{children}</AnimationProvider>
+      </body>
     </html>
   );
 }

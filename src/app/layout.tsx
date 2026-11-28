@@ -44,8 +44,8 @@ export const metadata: Metadata = {
   title: "Portfolio",
   description: "Personal portfolio.",
   robots: {
-    index: false,
-    follow: false
+    index: true,
+    follow: true
   }
 };
 

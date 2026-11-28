@@ -1,0 +1,42 @@
+.statusDot {
+  position: relative;
+  flex: 0 0 0.45rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--status-available);
+
+  &::after {
+    position: absolute;
+    inset: -0.2rem;
+    border: 1px solid var(--status-available);
+    border-radius: inherit;
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.75);
+    animation: status-pulse 2.4s ease-out infinite;
+  }
+}
+
+@keyframes status-pulse {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.75);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+:global(html[data-motion="off"]) .statusDot::after {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statusDot::after {
+    animation: none;
+  }
+}

@@ -17,6 +17,12 @@
     margin: 0;
   }
 
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
   a {
     color: var(--accent-text);
     text-decoration: none;

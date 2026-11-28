@@ -3,6 +3,7 @@ import type { ContentLink } from "../content/types";
 import OptionalLink from "./shared/OptionalLink";
 import { sectionLabelStyles } from "./shared/SectionLabel";
 import PhotoImage, { photoImageStyles } from "./shared/PhotoImage";
+import StatusDot from "./shared/StatusDot";
 import styles from "./hero.module.scss";
 
 function findLink(label: string): ContentLink {
@@ -37,7 +38,7 @@ export default function Hero() {
         </h1>
         <p className={styles.heroRole}>{profile.headline}</p>
         <div className={styles.availability}>
-          <span className={styles.statusDot} aria-hidden="true" />
+          <StatusDot />
           {profile.availability[0]}
         </div>
         <div className={styles.heroActions}>

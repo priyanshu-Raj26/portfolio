@@ -6,13 +6,15 @@ export default function OptionalLink({
   href,
   className,
   showValue = false,
-  isEmail = false
+  isEmail = false,
+  tabIndex,
 }: {
   label: string;
   href: ContentLink;
   className?: string;
   showValue?: boolean;
   isEmail?: boolean;
+  tabIndex?: number;
 }) {
   if (href.isTodo) {
     if (process.env.NODE_ENV !== "development") {
@@ -37,6 +39,7 @@ export default function OptionalLink({
     <a
       className={className}
       href={destination}
+      tabIndex={tabIndex}
       target={opensNewTab ? "_blank" : undefined}
       rel={opensNewTab ? "noreferrer" : undefined}
     >

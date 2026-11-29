@@ -17,9 +17,11 @@ const projectImages: Record<string, ProjectImageName> = {
 export default function ProjectCard({
   project,
   index,
+  duplicate,
 }: {
   project: ProjectEntry;
   index: number;
+  duplicate: boolean;
 }) {
   const imageName = projectImages[project.name];
 
@@ -41,7 +43,7 @@ export default function ProjectCard({
     .replace(/\s+/g, "-")}`;
 
   return (
-    <article className={styles.projectCard}>
+    <article className={styles.projectCard} data-project-card>
       <span className={styles.cardIndex} aria-hidden="true">
         {String(index + 1).padStart(2, "0")}
       </span>
@@ -55,9 +57,20 @@ export default function ProjectCard({
         <p className={styles.projectDescription}>{project.description}</p>
         <TagList items={project.stack.slice(0, 4)} />
         <div className={styles.projectLinks}>
-          <OptionalLink label="Live" href={project.links.live} />
-          <OptionalLink label="Code" href={project.links.code} />
-          <ProjectDetailsLink detailsId={detailsId} />
+          <OptionalLink
+            label="Live"
+            href={project.links.live}
+            tabIndex={duplicate ? -1 : undefined}
+          />
+          <OptionalLink
+            label="Code"
+            href={project.links.code}
+            tabIndex={duplicate ? -1 : undefined}
+          />
+          <ProjectDetailsLink
+            detailsId={detailsId}
+            tabIndex={duplicate ? -1 : undefined}
+          />
         </div>
       </div>
     </article>

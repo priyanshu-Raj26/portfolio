@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
+import { profile } from "../content";
 
-export const alt = "Abstract vermilion artwork on a warm charcoal background";
+export const alt = `${profile.name}, ${profile.headline}`;
 export const size = {
   width: 1200,
   height: 630
@@ -18,41 +19,62 @@ export default function OpenGraphImage() {
         position: "relative",
         backgroundColor: "#15130F",
         backgroundImage:
-          "linear-gradient(rgba(239,232,218,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(239,232,218,0.035) 1px, transparent 1px)",
-        backgroundSize: "32px 32px"
+          "radial-gradient(circle at 82% 45%, rgba(217,72,43,0.22), transparent 34%), linear-gradient(rgba(239,232,218,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(239,232,218,0.035) 1px, transparent 1px)",
+        backgroundSize: "auto, 32px 32px, 32px 32px",
       }}
     >
       <div
         style={{
-          position: "absolute",
-          width: 520,
-          height: 520,
-          right: 110,
-          top: 55,
-          borderRadius: "50%",
-          background:
-            "radial-gradient(circle, rgba(217,72,43,0.5), rgba(217,72,43,0.08) 58%, transparent 72%)"
+          display: "flex",
+          width: "100%",
+          height: "100%",
+          flexDirection: "column",
+          justifyContent: "center",
+          padding: "88px",
+          position: "relative",
         }}
-      />
+      >
+        <div
+          style={{
+            width: "80px",
+            height: "6px",
+            marginBottom: "36px",
+            backgroundColor: "#D9482B",
+          }}
+        />
+        <div
+          style={{
+            color: "#EFE8DA",
+            fontFamily: "Arial",
+            fontSize: "86px",
+            fontWeight: 700,
+            letterSpacing: "-4px",
+            lineHeight: 1,
+          }}
+        >
+          {profile.name}
+        </div>
+        <div
+          style={{
+            maxWidth: "900px",
+            marginTop: "28px",
+            color: "#9A9385",
+            fontFamily: "Arial",
+            fontSize: "38px",
+            lineHeight: 1.25,
+          }}
+        >
+          {profile.headline}
+        </div>
+      </div>
       <div
         style={{
           position: "absolute",
-          width: 260,
-          height: 390,
-          right: 240,
-          top: 120,
-          border: "2px solid #D9482B",
-          background: "rgba(30,27,22,0.72)"
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          width: 18,
-          height: 18,
-          right: 230,
-          bottom: 105,
-          backgroundColor: "#EE5A3C"
+          width: "12px",
+          height: "140px",
+          right: "72px",
+          bottom: "72px",
+          backgroundColor: "#D9482B",
         }}
       />
     </div>,

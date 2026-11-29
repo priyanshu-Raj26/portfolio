@@ -10,8 +10,9 @@ import { siteUrl } from "../lib/site-url";
 import "lenis/dist/lenis.css";
 import "../styles/globals.scss";
 
+const siteTitle = "Priyanshu Raj | MERN Full-Stack Developer";
 const description =
-  "Priyanshu Raj is a backend-first MERN full-stack developer (B.Tech IT, graduating 2027) who shipped a 12-module platform at Infosys Springboard and is now aiming at full-stack and backend roles.";
+  "Backend-first MERN full-stack developer (B.Tech IT, 2027). Shipped a 12-module platform at Infosys Springboard. Open to internships and fresher roles.";
 
 const anton = Anton({
   variable: "--font-anton",
@@ -48,7 +49,7 @@ const jetBrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: "Portfolio",
+  title: siteTitle,
   description,
   alternates: {
     canonical: "/",
@@ -59,13 +60,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    title: "Portfolio",
+    title: siteTitle,
     description,
     images: [{ url: "/opengraph-image" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Portfolio",
+    title: siteTitle,
     description,
     images: ["/opengraph-image"],
   },

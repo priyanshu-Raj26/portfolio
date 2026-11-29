@@ -52,6 +52,9 @@ export const metadata: Metadata = {
   description,
   alternates: {
     canonical: "/",
+    types: {
+      "text/markdown": "/about.md",
+    },
   },
   openGraph: {
     type: "website",

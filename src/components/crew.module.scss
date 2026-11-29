@@ -1,47 +1,4 @@
-@use "../styles/mixins" as mixins;
-
 .crewGrid {
-  display: grid;
-  gap: 2rem;
-  align-items: start;
-}
-
-.crewPlaceholder {
-  display: grid;
-  min-height: 18rem;
-  align-content: space-between;
-  justify-items: center;
-  margin: 0;
-  padding: 1rem;
-  border: 1px dashed var(--border);
-  background:
-    linear-gradient(color-mix(in srgb, var(--text) 3.5%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--text) 3.5%, transparent) 1px, transparent 1px),
-    var(--surface);
-  background-size: 1.2rem 1.2rem;
-
-  .crewPlaceholderLabel {
-    justify-self: start;
-  }
-
-  figcaption {
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    text-transform: uppercase;
-  }
-}
-
-.crewPlaceholderMark {
-  color: var(--accent);
-  font-family: var(--font-display);
-  font-size: 5rem;
-  font-weight: 400;
-}
-
-@include mixins.from(48rem) {
-  .crewGrid {
-    grid-template-columns: minmax(0, 1.4fr) minmax(15rem, 0.6fr);
-    gap: clamp(2rem, 6vw, 6rem);
-  }
+  width: 100%;
+  min-width: 0;
 }

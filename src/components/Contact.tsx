@@ -1,8 +1,9 @@
-import { links, profile } from "../content";
+import { links, profile, resumeLink } from "../content";
 import type { ContentLink } from "../content/types";
 import OptionalLink from "./shared/OptionalLink";
 import SectionLabel, { sectionLabelStyles } from "./shared/SectionLabel";
 import PhotoImage, { photoImageStyles } from "./shared/PhotoImage";
+import heroStyles from "./hero.module.scss";
 import styles from "./contact.module.scss";
 
 function findLink(label: string): ContentLink {
@@ -17,7 +18,7 @@ function findLink(label: string): ContentLink {
 
 export default function Contact() {
   const contactLinks = links.filter((entry) =>
-    ["GitHub", "LinkedIn", "LeetCode", "Instagram"].includes(entry.label)
+    ["GitHub", "LinkedIn", "LeetCode"].includes(entry.label)
   );
 
   return (
@@ -36,7 +37,7 @@ export default function Contact() {
         payoff="Let's talk."
       />
       <div className={styles.contactGrid}>
-        <div>
+        <div className={styles.contactActions}>
           <p className={styles.contactCopy}>
             {profile.availability.join(" / ")}
           </p>
@@ -47,6 +48,15 @@ export default function Contact() {
             showValue
             isEmail
           />
+          <a
+            className={heroStyles.primaryAction}
+            href={resumeLink.href.value}
+            aria-label="Resume (PDF)"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Resume
+          </a>
         </div>
         <nav className={styles.contactLinks} aria-label="Contact and profile links">
           {contactLinks.map((entry) => (

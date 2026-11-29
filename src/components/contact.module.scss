@@ -18,6 +18,19 @@
   text-transform: uppercase;
 }
 
+.contactActions {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.contactActions .contactCopy {
+  flex-basis: 100%;
+  margin-bottom: 0;
+}
+
 .emailLink {
   display: inline-block;
   max-width: 100%;

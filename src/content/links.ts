@@ -1,11 +1,5 @@
 import type { LinkEntry } from "./types";
 
-const todoLink = (todo: string) => ({
-  value: null,
-  isTodo: true as const,
-  todo,
-});
-
 const sourceLink = (value: string) => ({
   value,
   isTodo: false as const,
@@ -32,13 +26,9 @@ export const links: LinkEntry[] = [
     label: "DSA repository",
     href: sourceLink("https://github.com/priyanshu-Raj26/DSA-using-java"),
   },
-  {
-    label: "Instagram",
-    href: sourceLink("https://www.instagram.com/priyanshu.raj_26/"),
-  },
 ];
 
 export const resumeLink = {
-  href: todoLink("Resume file is a TODO in the source profile."),
+  href: sourceLink("/Priyanshu_Raj_Resume.pdf"),
   publicDownload: false,
 } as const;

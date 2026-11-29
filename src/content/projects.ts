@@ -39,7 +39,7 @@ export const projects: ProjectEntry[] = [
       "Led backend and database development as part of the Infosys Springboard team.",
     ],
     links: {
-      live: sourceLink("https://buildtrack-frontend-eta.vercel.app/"),
+      live: sourceLink("https://buildtrack-frontend-eta.vercel.app"),
       code: sourceLink("https://github.com/priyanshu-Raj26/team-01"),
     },
   },

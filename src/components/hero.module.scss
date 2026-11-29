@@ -67,8 +67,7 @@
   margin-top: 2rem;
 }
 
-.primaryAction,
-.textAction {
+.primaryAction {
   display: inline-flex;
   min-height: 2.8rem;
   align-items: center;
@@ -97,28 +96,6 @@
   &:disabled,
   &[aria-disabled="true"] {
     opacity: 0.55;
-    pointer-events: none;
-  }
-}
-
-.textAction {
-  color: var(--accent-text);
-  text-decoration: underline;
-  text-decoration-color: var(--accent-text);
-  text-underline-offset: 0.35rem;
-
-  &:hover {
-    text-decoration-thickness: 2px;
-  }
-
-  &:active {
-    opacity: 0.75;
-  }
-
-  &:disabled,
-  &[aria-disabled="true"] {
-    color: var(--muted);
-    opacity: 0.7;
     pointer-events: none;
   }
 }

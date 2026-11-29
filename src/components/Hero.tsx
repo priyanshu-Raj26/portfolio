@@ -1,20 +1,8 @@
-import { links, profile, publicRepositoryCount } from "../content";
-import type { ContentLink } from "../content/types";
-import OptionalLink from "./shared/OptionalLink";
+import { profile, publicRepositoryCount, resumeLink } from "../content";
 import { sectionLabelStyles } from "./shared/SectionLabel";
 import PhotoImage, { photoImageStyles } from "./shared/PhotoImage";
 import StatusDot from "./shared/StatusDot";
 import styles from "./hero.module.scss";
-
-function findLink(label: string): ContentLink {
-  const link = links.find((entry) => entry.label === label);
-
-  if (!link) {
-    throw new Error(`Missing "${label}" link in the content layer.`);
-  }
-
-  return link.href;
-}
 
 export default function Hero() {
   return (
@@ -45,12 +33,15 @@ export default function Hero() {
           <a className={styles.primaryAction} href="#projects">
             View my work <span aria-hidden="true">↓</span>
           </a>
-          <OptionalLink
-            label="Let's talk"
-            href={findLink("Email")}
-            className={styles.textAction}
-            isEmail
-          />
+          <a
+            className={styles.primaryAction}
+            href={resumeLink.href.value}
+            aria-label="Resume (PDF)"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Resume
+          </a>
         </div>
         <dl className={styles.heroMetadata}>
           <div>

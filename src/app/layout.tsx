@@ -6,8 +6,12 @@ import {
   JetBrains_Mono
 } from "next/font/google";
 import AnimationProvider from "../components/animation/AnimationProvider";
+import { siteUrl } from "../lib/site-url";
 import "lenis/dist/lenis.css";
 import "../styles/globals.scss";
+
+const description =
+  "Priyanshu Raj is a backend-first MERN full-stack developer (B.Tech IT, graduating 2027) who shipped a 12-module platform at Infosys Springboard and is now aiming at full-stack and backend roles.";
 
 const anton = Anton({
   variable: "--font-anton",
@@ -43,12 +47,29 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
   title: "Portfolio",
-  description: "Personal portfolio.",
+  description,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: "/",
+    title: "Portfolio",
+    description,
+    images: [{ url: "/opengraph-image" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Portfolio",
+    description,
+    images: ["/opengraph-image"],
+  },
   robots: {
     index: true,
-    follow: true
-  }
+    follow: true,
+  },
 };
 
 export const viewport: Viewport = {

@@ -1,60 +1,64 @@
+import { images, type ProjectImageName } from "../content/images";
 import type { ProjectEntry } from "../content/types";
+import ProjectFrame from "./ProjectFrame";
+import ProjectDetailsLink from "./ProjectDetailsLink";
 import OptionalLink from "./shared/OptionalLink";
-import { sectionLabelStyles } from "./shared/SectionLabel";
 import TagList from "./shared/TagList";
-import ProjectDetail from "./ProjectDetail";
 import styles from "./project-card.module.scss";
 
-function ProjectLinks({ project }: { project: ProjectEntry }) {
-  return (
-    <div className={styles.projectLinks}>
-      <OptionalLink label="Live" href={project.links.live} />
-      <OptionalLink label="Code" href={project.links.code} />
-    </div>
-  );
-}
+const projectImages: Record<string, ProjectImageName> = {
+  BuildTrack: "buildtrack",
+  TravelStay: "travelstay",
+  Stocksense: "stocksence",
+  "Yarron Chat": "yarron-chat",
+  UserBase: "userbase",
+};
 
 export default function ProjectCard({
   project,
   index,
-  featured = false
 }: {
   project: ProjectEntry;
   index: number;
-  featured?: boolean;
 }) {
+  const imageName = projectImages[project.name];
+
+  if (!imageName) {
+    throw new Error(`Missing image mapping for the ${project.name} project.`);
+  }
+
+  const image = images[imageName];
+  if (!image) {
+    throw new Error(`Missing processed image for the ${project.name} project.`);
+  }
+
+  const altText =
+    image.alt.isTodo || !image.alt.value
+      ? `${project.name} project screenshot`
+      : image.alt.value;
+  const detailsId = `project-details-${project.name
+    .toLowerCase()
+    .replace(/\s+/g, "-")}`;
+
   return (
-    <article
-      className={`${styles.projectCard} ${featured ? styles.featuredCard : ""}`}
-    >
-      <div
-        className={styles.projectFrame}
-        role="img"
-        aria-label={`${project.name} screenshot placeholder`}
-      >
-        <span className={styles.frameIndex}>
-          {String(index + 1).padStart(2, "0")} / SCREEN
-        </span>
-        <span className={styles.framePlaceholder}>Project screenshot</span>
-        <span className={styles.frameName}>{project.name}</span>
-      </div>
+    <article className={styles.projectCard}>
+      <span className={styles.cardIndex} aria-hidden="true">
+        {String(index + 1).padStart(2, "0")}
+      </span>
+      <ProjectFrame
+        image={image}
+        alt={altText}
+        projectName={project.name}
+      />
       <div className={styles.projectBody}>
-        <div className={styles.projectHeading}>
-          <div>
-            <p
-              className={`${sectionLabelStyles.infoLabel} ${styles.projectLabel}`}
-            >
-              {project.period ? `${project.period} / ` : ""}
-              {project.category}
-            </p>
-            <h3>{project.name}</h3>
-          </div>
-        </div>
+        <h3>{project.name}</h3>
         <p className={styles.projectDescription}>{project.description}</p>
-        <p className={sectionLabelStyles.infoLabel}>Stack</p>
-        <TagList items={project.stack} />
-        <ProjectDetail project={project} />
-        <ProjectLinks project={project} />
+        <TagList items={project.stack.slice(0, 4)} />
+        <div className={styles.projectLinks}>
+          <OptionalLink label="Live" href={project.links.live} />
+          <OptionalLink label="Code" href={project.links.code} />
+          <ProjectDetailsLink detailsId={detailsId} />
+        </div>
       </div>
     </article>
   );

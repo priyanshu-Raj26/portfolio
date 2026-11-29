@@ -1,0 +1,40 @@
+.frame {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 70% 20%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),
+    var(--surface);
+  box-shadow: 0 0.75rem 2rem color-mix(in srgb, var(--text) 5%, transparent);
+}
+
+.browserBar {
+  display: flex;
+  height: 2rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.75rem;
+  border-bottom: 1px solid var(--border);
+
+  span {
+    width: 0.42rem;
+    height: 0.42rem;
+    border: 1px solid var(--muted);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--muted) 32%, transparent);
+  }
+}
+
+.imageViewport {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}

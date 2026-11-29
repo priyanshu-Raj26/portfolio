@@ -2,11 +2,14 @@
 
 .storyGrid {
   display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
 }
 
 .storyImageWrap {
   width: min(100%, 25rem);
+  min-width: 0;
   padding: 0.6rem;
   border: 1px solid var(--border);
   background: var(--surface);

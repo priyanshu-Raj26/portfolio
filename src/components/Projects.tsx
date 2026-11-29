@@ -1,11 +1,12 @@
-import { learningRepositories, projects, publicRepositoryCount } from "../content";
+import { links, projects, publicRepositoryCount } from "../content";
 import ProjectCard from "./ProjectCard";
-import SectionLabel, { sectionLabelStyles } from "./shared/SectionLabel";
+import ProjectDetail from "./ProjectDetail";
+import SectionLabel from "./shared/SectionLabel";
+import OptionalLink from "./shared/OptionalLink";
 import styles from "./projects.module.scss";
 
 export default function Projects() {
-  const featuredProjects = projects.slice(0, 3);
-  const secondaryProjects = projects.slice(3);
+  const githubLink = links.find((link) => link.label === "GitHub")?.href;
 
   return (
     <section
@@ -22,38 +23,32 @@ export default function Projects() {
         title="Projects built."
         payoff="Details matter."
       />
-      <div className={styles.featuredProjects}>
-        {featuredProjects.map((project, index) => (
-          <ProjectCard
-            key={project.name}
-            project={project}
-            index={index}
-            featured
-          />
+      <div
+        className={styles.projectRow}
+        role="region"
+        tabIndex={0}
+        aria-label="Projects, scrollable row"
+      >
+        {projects.map((project, index) => (
+          <ProjectCard key={project.name} project={project} index={index} />
         ))}
+        <article className={styles.projectCard}>
+          <div className={styles.moreCard}>
+            <h3>More on GitHub</h3>
+            <p>{publicRepositoryCount} public repositories on GitHub</p>
+            {githubLink && (
+              <OptionalLink
+                label="More on GitHub"
+                href={githubLink}
+                className={styles.moreLink}
+              />
+            )}
+          </div>
+        </article>
       </div>
-      <div className={styles.secondaryHeading}>
-        <p className={sectionLabelStyles.infoLabel}>
-          More work / learning repositories
-        </p>
-        <p>{publicRepositoryCount} public repositories on GitHub</p>
-      </div>
-      <div className={styles.secondaryProjects}>
-        {secondaryProjects.map((project, index) => (
-          <ProjectCard
-            key={project.name}
-            project={project}
-            index={index + featuredProjects.length}
-          />
-        ))}
-      </div>
-      <div className={styles.learningRepositories}>
-        {learningRepositories.map((repository) => (
-          <article className={styles.learningCard} key={repository.name}>
-            <p className={sectionLabelStyles.infoLabel}>Learning repository</p>
-            <h3>{repository.name}</h3>
-            {repository.description && <p>{repository.description}</p>}
-          </article>
+      <div className={styles.projectDetails} aria-label="Project details">
+        {projects.map((project) => (
+          <ProjectDetail key={project.name} project={project} />
         ))}
       </div>
     </section>

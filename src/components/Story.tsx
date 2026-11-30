@@ -50,8 +50,13 @@ export default function Story() {
                     {entry.qualification}
                     {entry.field ? ` / ${entry.field}` : ""}
                   </h3>
-                  {entry.institution && <p>{entry.institution}</p>}
-                  {entry.board && <p>{entry.board}</p>}
+                  {(entry.institution || entry.board) && (
+                    <p>
+                      {[entry.institution, entry.board]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                  )}
                 </div>
                 <div className={styles.educationMeta}>
                   <span>{entry.periodOrYear}</span>

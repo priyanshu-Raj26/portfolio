@@ -10,6 +10,7 @@ export type MotionContextValue = {
   toggleMotion: () => void;
   stopScrolling: () => void;
   startScrolling: () => void;
+  scrollTo: (target: HTMLElement) => void;
 };
 
 export const MotionContext = createContext<MotionContextValue | null>(null);

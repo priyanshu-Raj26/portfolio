@@ -14,7 +14,7 @@ export default function Header() {
           </a>
         ))}
       </nav>
-      <a className={styles.headerCta} href="#contact">
+      <a id="desktop-contact-cta" className={styles.headerCta} href="#contact">
         Let&apos;s talk <span aria-hidden="true">↗</span>
       </a>
       <div className={styles.mobileMenu}>

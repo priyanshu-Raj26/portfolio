@@ -114,6 +114,20 @@ export default function AnimationProvider({
   const startScrolling = useCallback(() => {
     lenisRef.current?.start();
   }, []);
+  const scrollTo = useCallback(
+    (target: HTMLElement) => {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(target, { force: true });
+        return;
+      }
+
+      target.scrollIntoView({
+        behavior: motionDisabled ? "instant" : "smooth",
+        block: "start"
+      });
+    },
+    [motionDisabled]
+  );
 
   const contextValue = useMemo(
     () => ({
@@ -123,7 +137,8 @@ export default function AnimationProvider({
       ready,
       toggleMotion,
       stopScrolling,
-      startScrolling
+      startScrolling,
+      scrollTo
     }),
     [
       motionOff,
@@ -132,7 +147,8 @@ export default function AnimationProvider({
       ready,
       toggleMotion,
       stopScrolling,
-      startScrolling
+      startScrolling,
+      scrollTo
     ]
   );
 

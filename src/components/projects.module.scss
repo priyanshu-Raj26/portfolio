@@ -20,8 +20,7 @@
   padding: 0.75rem 0 1rem;
   overscroll-behavior-inline: contain;
   scroll-snap-type: x proximity;
-  scrollbar-color: var(--muted) transparent;
-  scrollbar-width: thin;
+  scrollbar-width: none;
 
   &:focus-visible {
     outline: 2px solid var(--accent-text);
@@ -29,17 +28,7 @@
   }
 
   &::-webkit-scrollbar {
-    height: 0.55rem;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    border: 2px solid var(--bg);
-    border-radius: 999px;
-    background: var(--muted);
+    display: none;
   }
 }
 
@@ -151,13 +140,67 @@
   margin-top: 2rem;
 }
 
-@media (min-width: 64rem) and (hover: hover) {
+.pagination {
+  display: flex;
+  min-height: 2rem;
+  justify-content: center;
+  align-items: center;
+  gap: 0.2rem;
+  margin-top: 0.25rem;
+}
+
+.paginationDot {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: -2px;
+  }
+}
+
+.paginationDotVisual {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 35%, transparent);
+  transition: width 200ms ease;
+}
+
+.paginationDot[aria-current="true"] .paginationDotVisual {
+  width: 1.375rem;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paginationDotVisual {
+    transition: none;
+  }
+}
+
+:global(html[data-motion="off"]) .paginationDotVisual {
+  transition: none;
+}
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
   .pauseButton {
     display: inline-flex;
   }
 }
 
-@media (min-width: 64rem) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :global(html:not([data-motion="off"])) .pagination {
+    display: none;
+  }
+
   :global(html:not([data-motion="off"])) .projectRow {
     overflow: hidden;
     scroll-snap-type: none;

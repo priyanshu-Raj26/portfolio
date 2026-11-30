@@ -75,8 +75,12 @@ function renderEducation(): string[] {
     const title = [entry.qualification, entry.field]
       .map(availableText)
       .filter((value): value is string => Boolean(value))
-      .join(" — ");
-    const institution = [entry.institution, entry.board, entry.location]
+      .join(" / ");
+    const schoolAndBoard = [entry.institution, entry.board]
+      .map(availableText)
+      .filter((value): value is string => Boolean(value))
+      .join(" · ");
+    const institution = [schoolAndBoard, entry.location]
       .map(availableText)
       .filter((value): value is string => Boolean(value))
       .join(", ");

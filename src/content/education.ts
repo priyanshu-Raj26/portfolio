@@ -10,13 +10,15 @@ export const education: EducationEntry[] = [
     result: "CGPA 7.63 through 6th semester"
   },
   {
-    qualification: "XII",
+    qualification: "Class XII",
     field: "Science",
+    institution: "Kendriya Vidyalaya",
     board: "CBSE",
     periodOrYear: "2023"
   },
   {
-    qualification: "X",
+    qualification: "Class X",
+    institution: "Kendriya Vidyalaya",
     board: "CBSE",
     periodOrYear: "2021"
   }

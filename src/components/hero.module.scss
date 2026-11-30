@@ -67,7 +67,8 @@
   margin-top: 2rem;
 }
 
-.primaryAction {
+.primaryAction,
+.secondaryAction {
   display: inline-flex;
   min-height: 2.8rem;
   align-items: center;
@@ -97,6 +98,26 @@
   &[aria-disabled="true"] {
     opacity: 0.55;
     pointer-events: none;
+  }
+}
+
+.secondaryAction {
+  min-height: 2.8rem;
+  padding-inline: 1.1rem;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent-text);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+
+  &:hover {
+    border-color: var(--accent-text);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+
+  &:active {
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
   }
 }
 

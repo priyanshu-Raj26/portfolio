@@ -34,7 +34,7 @@ export default function Hero() {
             View my work <span aria-hidden="true">↓</span>
           </a>
           <a
-            className={styles.primaryAction}
+            className={styles.secondaryAction}
             href={resumeLink.href.value}
             aria-label="Resume (PDF)"
             target="_blank"

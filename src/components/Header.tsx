@@ -1,4 +1,5 @@
 import { navigation } from "../content";
+import MobileMenu from "./MobileMenu";
 import styles from "./header.module.scss";
 
 export default function Header() {
@@ -16,6 +17,9 @@ export default function Header() {
       <a className={styles.headerCta} href="#contact">
         Let&apos;s talk <span aria-hidden="true">↗</span>
       </a>
+      <div className={styles.mobileMenu}>
+        <MobileMenu />
+      </div>
     </header>
   );
 }

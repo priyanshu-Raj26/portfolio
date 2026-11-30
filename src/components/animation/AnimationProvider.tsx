@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode
 } from "react";
@@ -23,6 +24,7 @@ export default function AnimationProvider({
   const [reducedMotion, setReducedMotion] = useState(false);
   const [ready, setReady] = useState(false);
   const motionDisabled = !ready || motionOff || reducedMotion;
+  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -85,6 +87,7 @@ export default function AnimationProvider({
       autoRaf: false,
       anchors: true
     });
+    lenisRef.current = lenis;
     const removeScrollListener = lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
 
@@ -95,12 +98,21 @@ export default function AnimationProvider({
       gsap.ticker.remove(tick);
       removeScrollListener();
       lenis.destroy();
+      if (lenisRef.current === lenis) {
+        lenisRef.current = null;
+      }
       gsap.ticker.lagSmoothing(500, 33);
     };
   }, [motionDisabled]);
 
   const toggleMotion = useCallback(() => {
     setMotionOff((current) => !current);
+  }, []);
+  const stopScrolling = useCallback(() => {
+    lenisRef.current?.stop();
+  }, []);
+  const startScrolling = useCallback(() => {
+    lenisRef.current?.start();
   }, []);
 
   const contextValue = useMemo(
@@ -109,9 +121,19 @@ export default function AnimationProvider({
       reducedMotion,
       motionDisabled,
       ready,
-      toggleMotion
+      toggleMotion,
+      stopScrolling,
+      startScrolling
     }),
-    [motionOff, reducedMotion, motionDisabled, ready, toggleMotion]
+    [
+      motionOff,
+      reducedMotion,
+      motionDisabled,
+      ready,
+      toggleMotion,
+      stopScrolling,
+      startScrolling
+    ]
   );
 
   return (

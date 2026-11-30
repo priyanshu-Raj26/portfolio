@@ -49,7 +49,7 @@ export default function Contact() {
             isEmail
           />
           <a
-            className={heroStyles.primaryAction}
+            className={heroStyles.secondaryAction}
             href={resumeLink.href.value}
             aria-label="Resume (PDF)"
             target="_blank"

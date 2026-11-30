@@ -8,6 +8,8 @@ export type MotionContextValue = {
   motionDisabled: boolean;
   ready: boolean;
   toggleMotion: () => void;
+  stopScrolling: () => void;
+  startScrolling: () => void;
 };
 
 export const MotionContext = createContext<MotionContextValue | null>(null);

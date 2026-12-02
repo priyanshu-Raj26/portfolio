@@ -37,6 +37,7 @@ function ExperienceCard({ entry }: { entry: ExperienceEntry }) {
             label="Club metrics"
             href={entry.metrics}
             className={styles.smallLink}
+            underlineSweep
           />
         )}
       </div>

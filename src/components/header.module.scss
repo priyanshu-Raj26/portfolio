@@ -136,6 +136,11 @@
       color: var(--accent-text);
     }
 
+    &[aria-current="true"] {
+      border-bottom-color: var(--accent);
+      color: var(--accent-text);
+    }
+
     &:last-child {
       margin-top: 0.5rem;
       border: 1px solid var(--accent);
@@ -166,6 +171,10 @@
     transition: color 160ms ease;
 
     &:hover {
+      color: var(--accent-text);
+    }
+
+    &[aria-current="true"] {
       color: var(--accent-text);
     }
   }

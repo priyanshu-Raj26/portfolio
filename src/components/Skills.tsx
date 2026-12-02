@@ -52,6 +52,7 @@ function DsaStats() {
           label="DSA repository"
           href={repository.href}
           className={styles.smallLink}
+          underlineSweep
         />
       </div>
       <dl className={styles.statsGrid}>

@@ -31,6 +31,40 @@ a {
   color: inherit;
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) {
+    a[data-underline-sweep] {
+      position: relative;
+      text-decoration: none;
+
+      &::after {
+        position: absolute;
+        right: 0;
+        bottom: -0.15em;
+        left: 0;
+        height: 1px;
+        transform: scaleX(0);
+        transform-origin: left;
+        background: currentColor;
+        content: "";
+        transition: transform 250ms ease;
+      }
+
+      &:hover::after {
+        transform: scaleX(1);
+      }
+    }
+
+    a[data-magnetic] {
+      transition: scale 120ms ease;
+
+      &:active {
+        scale: 0.98;
+      }
+    }
+  }
+}
+
 [tabindex="-1"]:focus-visible {
   outline: 2px solid var(--accent-text);
   outline-offset: 3px;

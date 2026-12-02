@@ -20,6 +20,19 @@
   }
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :global(html:not([data-motion="off"])) .experienceEntry {
+    transition:
+      transform 250ms ease,
+      border-color 250ms ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      border-bottom-color: var(--accent);
+    }
+  }
+}
+
 .experienceInfoLabel {
   margin-bottom: 0.35rem;
 }

@@ -7,14 +7,23 @@ export default function Header() {
 
   return (
     <header id="site-header" data-section="header" className={styles.header}>
-      <nav className={styles.headerNav} aria-label="Section navigation">
+      <nav
+        className={styles.headerNav}
+        aria-label="Section navigation"
+        data-section-navigation
+      >
         {sectionLinks.map((entry) => (
           <a key={entry.id} href={`#${entry.id}`}>
             {entry.label}
           </a>
         ))}
       </nav>
-      <a id="desktop-contact-cta" className={styles.headerCta} href="#contact">
+      <a
+        id="desktop-contact-cta"
+        className={styles.headerCta}
+        href="#contact"
+        data-magnetic
+      >
         Let&apos;s talk <span aria-hidden="true">↗</span>
       </a>
       <div className={styles.mobileMenu}>

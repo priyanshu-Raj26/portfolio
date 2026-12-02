@@ -13,6 +13,8 @@ import { gsap, ScrollTrigger } from "../../lib/gsap";
 import { MotionContext } from "./MotionContext";
 import MotionToggle from "./MotionToggle";
 import ScrollRevealController from "./ScrollRevealController";
+import ActiveSectionController from "./ActiveSectionController";
+import MicroInteractionController from "./MicroInteractionController";
 
 const MOTION_STORAGE_KEY = "portfolio-motion-off";
 
@@ -157,6 +159,8 @@ export default function AnimationProvider({
     <MotionContext.Provider value={contextValue}>
       {children}
       <ScrollRevealController />
+      <ActiveSectionController />
+      <MicroInteractionController />
       <MotionToggle />
     </MotionContext.Provider>
   );

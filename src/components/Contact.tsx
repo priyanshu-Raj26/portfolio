@@ -54,6 +54,7 @@ export default function Contact() {
             aria-label="Resume (PDF)"
             target="_blank"
             rel="noopener noreferrer"
+            data-magnetic
           >
             Resume
           </a>

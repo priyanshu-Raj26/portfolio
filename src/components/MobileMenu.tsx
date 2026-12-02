@@ -140,6 +140,7 @@ export default function MobileMenu() {
           ref={ctaRef}
           className={styles.mobileCta}
           href="#contact"
+          data-magnetic
           onClick={(event) => navigateTo(event, "contact")}
         >
           Let&apos;s talk <span aria-hidden="true">↗</span>

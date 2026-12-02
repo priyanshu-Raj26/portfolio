@@ -34,7 +34,11 @@ export default function Hero() {
           {profile.availability[0]}
         </div>
         <div className={styles.heroActions}>
-          <a className={styles.primaryAction} href="#projects">
+          <a
+            className={styles.primaryAction}
+            href="#projects"
+            data-magnetic
+          >
             View my work <span aria-hidden="true">↓</span>
           </a>
           <a
@@ -43,6 +47,7 @@ export default function Hero() {
             aria-label="Resume (PDF)"
             target="_blank"
             rel="noopener noreferrer"
+            data-magnetic
           >
             Resume
           </a>

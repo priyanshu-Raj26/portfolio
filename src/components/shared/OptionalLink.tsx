@@ -7,6 +7,7 @@ export default function OptionalLink({
   className,
   showValue = false,
   isEmail = false,
+  underlineSweep = false,
   tabIndex,
 }: {
   label: string;
@@ -14,6 +15,7 @@ export default function OptionalLink({
   className?: string;
   showValue?: boolean;
   isEmail?: boolean;
+  underlineSweep?: boolean;
   tabIndex?: number;
 }) {
   if (href.isTodo) {
@@ -40,6 +42,7 @@ export default function OptionalLink({
       className={className}
       href={destination}
       tabIndex={tabIndex}
+      data-underline-sweep={underlineSweep || undefined}
       target={opensNewTab ? "_blank" : undefined}
       rel={opensNewTab ? "noreferrer" : undefined}
     >

@@ -88,9 +88,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-motion="off"
       className={`${anton.variable} ${instrumentSerif.variable} ${inter.variable} ${jetBrainsMono.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(localStorage.getItem("portfolio-motion-off")==="true"){document.documentElement.setAttribute("data-motion","off")}else{document.documentElement.removeAttribute("data-motion")}}catch{}',
+          }}
+        />
+      </head>
       <body>
         <AnimationProvider>{children}</AnimationProvider>
       </body>

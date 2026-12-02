@@ -14,7 +14,9 @@ export default function Hero() {
       aria-labelledby="hero-title"
     >
       <div className={styles.heroCopy}>
-        <p className={sectionLabelStyles.sectionLabel}>
+        <p
+          className={`${sectionLabelStyles.sectionLabel} ${styles.heroLabel}`}
+        >
           <span>01</span> / SIGNAL
         </p>
         <p className={styles.heroKicker}>Backend-first. Built to ship.</p>

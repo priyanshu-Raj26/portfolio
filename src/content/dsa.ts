@@ -24,5 +24,5 @@ export const dsaPractice = {
   repository: "DSA-using-java",
   language: "Java",
   approach:
-    "Solves problems pattern by pattern rather than at random, which he sees as the fastest route to mastering DSA."
+    "I solve problems pattern by pattern rather than at random, which I see as the fastest route to mastering DSA."
 } as const;

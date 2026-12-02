@@ -1,5 +1,4 @@
 import {
-  additionalProfileLanguage,
   dsaPractice,
   dsaStats,
   education,
@@ -12,6 +11,9 @@ import {
   skillGroups,
 } from "../content";
 import type { ContentLink } from "../content/types";
+import { siteUrl } from "./site-url";
+
+const markdownAttribution = "Written in the first person by Priyanshu Raj.";
 
 function availableText(value: string | null | undefined): string | undefined {
   if (!value || /\bTODO\b/i.test(value)) {
@@ -31,7 +33,10 @@ function profileLink(label: string): string | undefined {
 }
 
 function markdownLink(label: string, value: string): string {
-  return `[${label}](${value})`;
+  const absoluteUrl = /^[a-z][a-z\d+.-]*:/i.test(value)
+    ? value
+    : new URL(value, siteUrl).toString();
+  return `[${label}](${absoluteUrl})`;
 }
 
 function renderLinks(): string[] {
@@ -94,11 +99,7 @@ function renderEducation(): string[] {
 
 function renderSkills(): string[] {
   return skillGroups.flatMap((group) => {
-    const skills = [...group.skills];
-    if (group.category === "Languages") {
-      skills.push(additionalProfileLanguage);
-    }
-    const availableSkills = skills
+    const availableSkills = group.skills
       .map(availableText)
       .filter((value): value is string => Boolean(value));
 
@@ -172,6 +173,10 @@ export function renderProfileMarkdown(title = profile.name): string {
   return [
     `# ${title}`,
     "",
+    markdownAttribution,
+    "",
+    `Canonical URL: ${siteUrl.toString()}`,
+    "",
     "## Summary",
     ...(headline ? [headline] : []),
     ...(location ? [`Location: ${location}`] : []),
@@ -220,6 +225,10 @@ export function renderLlmsIndex(): string {
   return [
     `# ${profile.name}`,
     "",
+    markdownAttribution,
+    "",
+    `Canonical URL: ${siteUrl.toString()}`,
+    "",
     ...(headline ? [`> ${headline}`] : []),
     "",
     ...(roles.length ? [`Roles: ${roles.join(", ")}`] : []),
@@ -241,7 +250,7 @@ export function renderLlmsIndex(): string {
         : [];
     }),
     "",
-    "Full profile: /llms-full.txt",
+    `Full profile: ${markdownLink("llms-full.txt", "/llms-full.txt")}`,
     "",
   ].join("\n");
 }

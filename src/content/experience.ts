@@ -14,7 +14,7 @@ export const experience: ExperienceEntry[] = [
       "Found and fixed 27 bugs, including race conditions in report exports, validation errors and unpopulated database references, tracked to closure in a shared bug and fix log.",
       "Deployed the backend on Render and frontend on Vercel, and resolved live environment and database-connectivity issues.",
       "Worked a develop, pull request, main Git flow on the organisation's repository.",
-      "The project was reviewed at each milestone and demoed to and approved by his mentor before the final merge.",
+      "The project was reviewed at each milestone and demoed to and approved by my mentor before the final merge.",
     ],
   },
   {

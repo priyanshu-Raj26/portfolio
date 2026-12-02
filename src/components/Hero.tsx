@@ -1,4 +1,5 @@
 import { profile, publicRepositoryCount, resumeLink } from "../content";
+import { Fragment } from "react";
 import { sectionLabelStyles } from "./shared/SectionLabel";
 import PhotoImage, { photoImageStyles } from "./shared/PhotoImage";
 import StatusDot from "./shared/StatusDot";
@@ -18,10 +19,11 @@ export default function Hero() {
         </p>
         <p className={styles.heroKicker}>Backend-first. Built to ship.</p>
         <h1 id="hero-title" className={styles.heroTitle}>
-          {profile.name.split(" ").map((part) => (
-            <span className={styles.heroNameLine} key={part}>
-              {part}
-            </span>
+          {profile.name.split(" ").map((part, index) => (
+            <Fragment key={part}>
+              {index > 0 ? " " : null}
+              <span className={styles.heroNameLine}>{part}</span>
+            </Fragment>
           ))}
         </h1>
         <p className={styles.heroRole}>{profile.headline}</p>

@@ -37,7 +37,7 @@ export default function Contact() {
         payoff="Let's talk."
       />
       <div className={styles.contactGrid}>
-        <div className={styles.contactActions}>
+        <div className={styles.contactActions} data-reveal>
           <p className={styles.contactCopy}>
             {profile.availability.join(" / ")}
           </p>
@@ -58,7 +58,11 @@ export default function Contact() {
             Resume
           </a>
         </div>
-        <nav className={styles.contactLinks} aria-label="Contact and profile links">
+        <nav
+          className={styles.contactLinks}
+          aria-label="Contact and profile links"
+          data-reveal
+        >
           {contactLinks.map((entry) => (
             <OptionalLink
               key={entry.label}
@@ -69,7 +73,7 @@ export default function Contact() {
           ))}
         </nav>
       </div>
-      <div className={styles.contactPhoto}>
+      <div className={styles.contactPhoto} data-reveal-portrait>
         <PhotoImage
           name="contact"
           sizes="(max-width: 760px) 82vw, 32vw"

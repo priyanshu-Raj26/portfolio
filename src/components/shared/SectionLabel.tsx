@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import styles from "./section-label.module.scss";
 
 export default function SectionLabel({
@@ -15,11 +16,21 @@ export default function SectionLabel({
 }) {
   return (
     <div className={styles.sectionIntro}>
-      <p className={styles.sectionLabel}>
+      <p className={styles.sectionLabel} data-reveal-label>
         <span>{number}</span> / {name}
       </p>
-      <h2 id={id} className={styles.sectionTitle}>
-        {title} <em>{payoff}</em>
+      <h2
+        id={id}
+        className={styles.sectionTitle}
+        data-reveal-heading
+      >
+        {title.split(" ").map((word, index) => (
+          <Fragment key={`${word}-${index}`}>
+            {index > 0 ? " " : null}
+            <span data-reveal-title-word>{word}</span>
+          </Fragment>
+        ))}{" "}
+        <em data-reveal-payoff>{payoff}</em>
       </h2>
     </div>
   );

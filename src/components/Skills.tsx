@@ -6,14 +6,31 @@ import styles from "./skills.module.scss";
 
 function DsaStats() {
   const stats = [
-    { label: "Problems solved", value: dsaStats.problemsSolved },
-    { label: "Longest streak", value: `${dsaStats.longestStreakDays} days` },
-    { label: "Active days / year", value: dsaStats.activeDaysPastYear },
-    { label: "Submissions / year", value: dsaStats.submissionsPastYear },
-    { label: "Badges", value: dsaStats.badges },
+    {
+      label: "Problems solved",
+      value: dsaStats.problemsSolved,
+      suffix: ""
+    },
+    {
+      label: "Longest streak",
+      value: dsaStats.longestStreakDays,
+      suffix: " days"
+    },
+    {
+      label: "Active days / year",
+      value: dsaStats.activeDaysPastYear,
+      suffix: ""
+    },
+    {
+      label: "Submissions / year",
+      value: dsaStats.submissionsPastYear,
+      suffix: ""
+    },
+    { label: "Badges", value: dsaStats.badges, suffix: "" },
     {
       label: "Contest rating",
-      value: `${dsaStats.contestRating} · ${dsaStats.topPercent}%`
+      value: dsaStats.contestRating,
+      suffix: ` · ${dsaStats.topPercent}%`
     }
   ];
   const repository = links.find((entry) => entry.label === "DSA repository");
@@ -24,7 +41,7 @@ function DsaStats() {
 
   return (
     <div className={styles.dsaPanel} id="dsa" tabIndex={-1}>
-      <div className={styles.dsaPanelHeader}>
+      <div className={styles.dsaPanelHeader} data-reveal>
         <div>
           <p className={sectionLabelStyles.infoLabel}>
             {dsaStats.platform} / {dsaStats.username}
@@ -39,13 +56,27 @@ function DsaStats() {
       </div>
       <dl className={styles.statsGrid}>
         {stats.map((stat) => (
-          <div key={stat.label}>
+          <div key={stat.label} data-reveal>
             <dt>{stat.label}</dt>
-            <dd>{stat.value}</dd>
+            <dd>
+              <span
+                data-count-up
+                data-count-to={stat.value}
+                data-count-suffix={stat.suffix}
+                aria-hidden="true"
+              >
+                {stat.value}
+                {stat.suffix}
+              </span>
+              <span className={styles.srOnly}>
+                {stat.value}
+                {stat.suffix}
+              </span>
+            </dd>
           </div>
         ))}
       </dl>
-      <p className={styles.statsFootnote}>
+      <p className={styles.statsFootnote} data-reveal>
         {dsaStats.problemsByDifficulty.easy} easy /{" "}
         {dsaStats.problemsByDifficulty.medium} medium /{" "}
         {dsaStats.problemsByDifficulty.hard} hard · {dsaPractice.language} ·{" "}
@@ -78,6 +109,7 @@ export default function Skills() {
               className={styles.skillGroup}
               key={group.category}
               data-step={index + 1}
+              data-reveal
             >
               <p className={sectionLabelStyles.infoLabel}>
                 {String(index + 1).padStart(2, "0")} / {group.category}
@@ -85,7 +117,9 @@ export default function Skills() {
               <TagList items={group.skills} />
             </article>
           ))}
-          <p className={styles.practiceNote}>{dsaPractice.approach}</p>
+          <p className={styles.practiceNote} data-reveal>
+            {dsaPractice.approach}
+          </p>
         </div>
         <DsaStats />
       </div>

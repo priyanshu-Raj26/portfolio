@@ -27,8 +27,8 @@ export default function Horizon() {
         payoff="Understand the system."
       />
       <div className={styles.horizonContent}>
-        <p>{profile.careerVision}</p>
-        <div className={styles.horizonSkills}>
+        <p data-reveal>{profile.careerVision}</p>
+        <div className={styles.horizonSkills} data-reveal>
           <p className={sectionLabelStyles.infoLabel}>Learning next</p>
           <TagList items={learningGroup.skills} />
         </div>

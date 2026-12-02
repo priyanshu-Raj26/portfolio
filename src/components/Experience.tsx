@@ -6,7 +6,7 @@ import styles from "./experience.module.scss";
 
 function ExperienceCard({ entry }: { entry: ExperienceEntry }) {
   return (
-    <article className={styles.experienceEntry}>
+    <article className={styles.experienceEntry} data-reveal>
       <div className={styles.experienceMeta}>
         <p
           className={`${sectionLabelStyles.infoLabel} ${styles.experienceInfoLabel}`}
@@ -27,7 +27,9 @@ function ExperienceCard({ entry }: { entry: ExperienceEntry }) {
         )}
         <ul className={styles.experienceDetails}>
           {entry.details.map((detail) => (
-            <li key={detail}>{detail}</li>
+            <li key={detail} data-reveal>
+              {detail}
+            </li>
           ))}
         </ul>
         {entry.metrics?.isTodo && (

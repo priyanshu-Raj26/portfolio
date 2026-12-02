@@ -20,7 +20,7 @@ export default function Story() {
         payoff="Understand why."
       />
       <div className={styles.storyGrid}>
-        <div className={styles.storyImageWrap}>
+        <div className={styles.storyImageWrap} data-reveal-portrait>
           <PhotoImage
             name="about"
             sizes="(max-width: 760px) 82vw, 36vw"
@@ -33,8 +33,10 @@ export default function Story() {
           </p>
         </div>
         <div className={styles.storyContent}>
-          <p className={styles.storyLead}>{profile.story}</p>
-          <div className={styles.infoBox}>
+          <p className={styles.storyLead} data-reveal>
+            {profile.story}
+          </p>
+          <div className={styles.infoBox} data-reveal>
             <p className={sectionLabelStyles.infoLabel}>Working method</p>
             <p>{profile.approach}</p>
           </div>
@@ -44,6 +46,7 @@ export default function Story() {
               <article
                 className={styles.educationEntry}
                 key={entry.qualification}
+                data-reveal
               >
                 <div>
                   <h3>

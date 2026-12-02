@@ -100,11 +100,11 @@
   }
 
   .primaryAction {
-    animation: hero-secondary-enter 0.6s ease-out 0.52s both;
+    animation: hero-secondary-enter 0.6s ease-out 0.52s backwards;
   }
 
   .secondaryAction {
-    animation: hero-secondary-enter 0.6s ease-out 0.6s both;
+    animation: hero-secondary-enter 0.6s ease-out 0.6s backwards;
   }
 
   .heroMetadata {

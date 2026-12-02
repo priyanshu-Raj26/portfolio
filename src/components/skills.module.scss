@@ -13,17 +13,35 @@
   padding-left: 1.1rem;
 }
 
-.staircaseLine {
+.staircaseGuide {
   position: absolute;
   top: 0;
   bottom: 2rem;
   left: 0;
   width: 1px;
   background: linear-gradient(var(--accent), transparent);
+  transform: scaleY(1);
+  transform-origin: top;
+  pointer-events: none;
+}
+
+.staircaseDot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .skillGroup {
   position: relative;
+  isolation: isolate;
   padding: 1rem;
   border: 1px solid var(--border);
   background: linear-gradient(
@@ -32,15 +50,97 @@
     color-mix(in srgb, var(--surface) 55%, transparent)
   );
 
-  &::before {
-    position: absolute;
-    top: 1.3rem;
-    left: -1.45rem;
-    width: 0.55rem;
-    height: 0.55rem;
-    border: 1px solid var(--accent);
-    background: var(--bg);
-    content: "";
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+}
+
+.stepGlow {
+  position: absolute;
+  z-index: 0;
+  inset: -1rem;
+  border-radius: inherit;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--accent) 18%, transparent),
+    transparent 72%
+  );
+  filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stepMarker {
+  position: absolute;
+  z-index: 2;
+  top: 1.3rem;
+  left: -1.45rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.stepMarkerFill {
+  position: absolute;
+  inset: 1px;
+  transform: scale(1);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@media (max-width: 63.99rem), (hover: none) {
+  .staircaseGuide {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .staircaseGuide {
+    transform: scaleY(1);
+  }
+
+  .staircaseDot {
+    opacity: 0;
+  }
+
+  .skillGroup {
+    opacity: 1;
+    border-color: var(--border);
+  }
+
+  .stepMarkerFill {
+    transform: scale(1);
+  }
+
+  .skillGroup[data-staircase-final="true"] .stepGlow {
+    opacity: 0.5;
+  }
+}
+
+:global(html[data-motion="off"]) {
+  .staircaseGuide {
+    transform: scaleY(1);
+  }
+
+  .staircaseDot {
+    opacity: 0;
+  }
+
+  .skillGroup {
+    opacity: 1;
+    border-color: var(--border);
+  }
+
+  .stepMarkerFill {
+    transform: scale(1);
+  }
+
+  .skillGroup[data-staircase-final="true"] .stepGlow {
+    opacity: 0.5;
   }
 }
 

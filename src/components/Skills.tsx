@@ -104,14 +104,36 @@ export default function Skills() {
       />
       <div className={styles.ascentGrid}>
         <div className={styles.skillsColumn} id="skills" tabIndex={-1}>
-          <div className={styles.staircaseLine} aria-hidden="true" />
+          <div
+            className={styles.staircaseGuide}
+            data-staircase-guide
+            aria-hidden="true"
+          >
+            <span className={styles.staircaseDot} />
+          </div>
           {skillGroups.map((group, index) => (
             <article
               className={styles.skillGroup}
               key={group.category}
               data-step={index + 1}
-              data-reveal
+              data-staircase-step
+              data-staircase-final={
+                index === skillGroups.length - 1 ? "true" : undefined
+              }
             >
+              {index === skillGroups.length - 1 && (
+                <span
+                  className={styles.stepGlow}
+                  data-staircase-glow
+                  aria-hidden="true"
+                />
+              )}
+              <span className={styles.stepMarker} aria-hidden="true">
+                <span
+                  className={styles.stepMarkerFill}
+                  data-staircase-marker-fill
+                />
+              </span>
               <p className={sectionLabelStyles.infoLabel}>
                 {String(index + 1).padStart(2, "0")} / {group.category}
               </p>

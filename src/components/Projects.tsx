@@ -82,7 +82,11 @@ export default function Projects() {
           </div>
         </div>
       </ProjectMarqueeControls>
-      <div className={styles.projectDetails} aria-label="Project details">
+      <div
+        className={styles.projectDetails}
+        aria-label="Project details"
+        data-reveal-details
+      >
         {projects.map((project) => (
           <ProjectDetail key={project.name} project={project} />
         ))}

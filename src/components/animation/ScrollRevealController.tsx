@@ -5,8 +5,12 @@ import { gsap, ScrollTrigger } from "../../lib/gsap";
 import { useMotionSettings } from "./MotionContext";
 
 const sectionSelector =
-  "#about, #ascent, #crew, #career-vision, #contact";
-const batchSelectors = ["[data-reveal]", "[data-reveal-tag]", "h3"];
+  "#about, #ascent, #crew, #career-vision, #contact, #projects";
+const batchSelectors = [
+  "[data-reveal]",
+  "[data-reveal-tag]",
+  "[data-reveal-details] > details > ul > li",
+];
 
 function isInViewport(element: HTMLElement): boolean {
   const bounds = element.getBoundingClientRect();

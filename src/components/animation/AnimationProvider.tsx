@@ -15,6 +15,7 @@ import MotionToggle from "./MotionToggle";
 import ScrollRevealController from "./ScrollRevealController";
 import ActiveSectionController from "./ActiveSectionController";
 import MicroInteractionController from "./MicroInteractionController";
+import ScrambleTextController from "./ScrambleTextController";
 
 const MOTION_STORAGE_KEY = "portfolio-motion-off";
 
@@ -161,6 +162,7 @@ export default function AnimationProvider({
       <ScrollRevealController />
       <ActiveSectionController />
       <MicroInteractionController />
+      <ScrambleTextController />
       <MotionToggle />
     </MotionContext.Provider>
   );

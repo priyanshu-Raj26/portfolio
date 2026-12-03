@@ -17,7 +17,12 @@ export default function SectionLabel({
   return (
     <div className={styles.sectionIntro}>
       <p className={styles.sectionLabel} data-reveal-label>
-        <span>{number}</span> / {name}
+        <span data-scramble="enter" data-scramble-text>
+          {number}
+        </span>{" "}
+        <span data-scramble="enter" data-scramble-text>
+          / {name}
+        </span>
       </p>
       <h2
         id={id}

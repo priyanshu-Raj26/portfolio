@@ -13,8 +13,16 @@ export default function Footer() {
         <StatusDot />
         STATUS / {profile.availability[0]}
       </p>
-      <a className={styles.backToTop} href="#main-content">
-        Back to top ↑
+      <a
+        className={styles.backToTop}
+        href="#main-content"
+        data-scramble="hover"
+        aria-label="Back to top"
+      >
+        <span data-scramble-text>Back to top</span>{" "}
+        <span aria-hidden="true" data-arrow-direction="up">
+          ↑
+        </span>
       </a>
     </footer>
   );

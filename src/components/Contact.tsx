@@ -55,8 +55,9 @@ export default function Contact() {
             target="_blank"
             rel="noopener noreferrer"
             data-magnetic
+            data-scramble="hover"
           >
-            Resume
+            <span data-scramble-text>Resume</span>
           </a>
         </div>
         <nav
@@ -70,6 +71,7 @@ export default function Contact() {
               label={entry.label}
               href={entry.href}
               className={styles.contactLink}
+              scramble="hover"
             />
           ))}
         </nav>

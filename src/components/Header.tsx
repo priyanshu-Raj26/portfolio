@@ -13,8 +13,13 @@ export default function Header() {
         data-section-navigation
       >
         {sectionLinks.map((entry) => (
-          <a key={entry.id} href={`#${entry.id}`}>
-            {entry.label}
+          <a
+            key={entry.id}
+            href={`#${entry.id}`}
+            data-scramble="hover"
+            aria-label={entry.label}
+          >
+            <span data-scramble-text>{entry.label}</span>
           </a>
         ))}
       </nav>
@@ -23,8 +28,13 @@ export default function Header() {
         className={styles.headerCta}
         href="#contact"
         data-magnetic
+        data-scramble="hover"
+        aria-label="Let's talk"
       >
-        Let&apos;s talk <span aria-hidden="true">↗</span>
+        <span data-scramble-text>Let&apos;s talk</span>
+        <span aria-hidden="true" data-arrow-direction="diagonal">
+          ↗
+        </span>
       </a>
       <div className={styles.mobileMenu}>
         <MobileMenu />

@@ -17,7 +17,12 @@ export default function Hero() {
         <p
           className={`${sectionLabelStyles.sectionLabel} ${styles.heroLabel}`}
         >
-          <span>01</span> / SIGNAL
+          <span data-scramble="enter" data-scramble-text>
+            01
+          </span>{" "}
+          <span data-scramble="enter" data-scramble-text>
+            / SIGNAL
+          </span>
         </p>
         <p className={styles.heroKicker}>Backend-first. Built to ship.</p>
         <h1 id="hero-title" className={styles.heroTitle}>
@@ -38,8 +43,17 @@ export default function Hero() {
             className={styles.primaryAction}
             href="#projects"
             data-magnetic
+            data-scramble="hover"
+            aria-label="View my work"
           >
-            View my work <span aria-hidden="true">↓</span>
+            <span data-scramble-text>View my work</span>
+            <span
+              className={styles.buttonArrow}
+              aria-hidden="true"
+              data-arrow-direction="down"
+            >
+              ↓
+            </span>
           </a>
           <a
             className={styles.secondaryAction}
@@ -48,8 +62,9 @@ export default function Hero() {
             target="_blank"
             rel="noopener noreferrer"
             data-magnetic
+            data-scramble="hover"
           >
-            Resume
+            <span data-scramble-text>Resume</span>
           </a>
         </div>
         <dl className={styles.heroMetadata}>

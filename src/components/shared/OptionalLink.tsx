@@ -8,6 +8,7 @@ export default function OptionalLink({
   showValue = false,
   isEmail = false,
   underlineSweep = false,
+  scramble,
   tabIndex,
 }: {
   label: string;
@@ -16,6 +17,7 @@ export default function OptionalLink({
   showValue?: boolean;
   isEmail?: boolean;
   underlineSweep?: boolean;
+  scramble?: "hover" | "enter";
   tabIndex?: number;
 }) {
   if (href.isTodo) {
@@ -36,6 +38,7 @@ export default function OptionalLink({
 
   const destination = isEmail ? `mailto:${href.value}` : href.value;
   const opensNewTab = destination.startsWith("https://");
+  const linkLabel = showValue ? href.value : label;
 
   return (
     <a
@@ -43,11 +46,21 @@ export default function OptionalLink({
       href={destination}
       tabIndex={tabIndex}
       data-underline-sweep={underlineSweep || undefined}
+      data-scramble={scramble}
+      aria-label={scramble ? label : undefined}
       target={opensNewTab ? "_blank" : undefined}
       rel={opensNewTab ? "noreferrer" : undefined}
     >
-      {showValue ? href.value : label}
-      {opensNewTab && <span aria-hidden="true"> ↗</span>}
+      {scramble ? (
+        <span data-scramble-text>{linkLabel}</span>
+      ) : (
+        linkLabel
+      )}
+      {opensNewTab && (
+        <span aria-hidden="true" data-arrow-direction="diagonal">
+          {" "}↗
+        </span>
+      )}
     </a>
   );
 }

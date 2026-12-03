@@ -31,6 +31,15 @@ a {
   color: inherit;
 }
 
+[data-scramble-text] {
+  display: inline-block;
+}
+
+[data-arrow-direction] {
+  display: inline-block;
+  text-decoration: none;
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   html:not([data-motion="off"]) {
     a[data-underline-sweep] {
@@ -61,6 +70,26 @@ a {
       &:active {
         scale: 0.98;
       }
+    }
+
+    a[data-scramble="hover"]
+      > span[aria-hidden="true"][data-arrow-direction] {
+      transition: transform 180ms ease;
+    }
+
+    a[data-scramble="hover"]:hover
+      > span[aria-hidden="true"][data-arrow-direction="diagonal"] {
+      transform: translate(3px, -3px);
+    }
+
+    a[data-scramble="hover"]:hover
+      > span[aria-hidden="true"][data-arrow-direction="down"] {
+      transform: translateY(3px);
+    }
+
+    a[data-scramble="hover"]:hover
+      > span[aria-hidden="true"][data-arrow-direction="up"] {
+      transform: translateY(-3px);
     }
   }
 }

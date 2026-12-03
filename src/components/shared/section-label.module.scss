@@ -20,8 +20,14 @@
 .sectionLabel {
   margin: 0 0 1.5rem;
 
-  span {
+  > span:first-child,
+  > span:first-child[data-scramble-text] {
     color: var(--accent-text);
+  }
+
+  > [data-scramble-text] {
+    display: inline-block;
+    color: inherit;
   }
 }
 

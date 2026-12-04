@@ -3,9 +3,9 @@ export { education } from "./education";
 export { experience } from "./experience";
 export { links, resumeLink } from "./links";
 export { navigation } from "./navigation";
-export { learningRepositories, projects, publicRepositoryCount } from "./projects";
+export { projects, publicRepositoryCount } from "./projects";
 export { profile } from "./profile";
-export { additionalProfileLanguage, skillGroups } from "./skills";
+export { skillGroups } from "./skills";
 export type {
   ContentLink,
   ContentValue,

@@ -69,5 +69,3 @@ export const skillGroups: SkillGroup[] = [
     ]
   }
 ];
-
-export const additionalProfileLanguage = "C";

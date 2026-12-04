@@ -133,23 +133,4 @@ export const projects: ProjectEntry[] = [
   },
 ];
 
-export const learningRepositories = [
-  {
-    name: "Mastering-JavaScript",
-    description: "ES6+, DOM, algorithms",
-  },
-  {
-    name: "Simon-says-web",
-    description: "Vanilla JS memory game",
-  },
-  {
-    name: "React practice repo",
-    description: null,
-  },
-  {
-    name: "DSA-using-java",
-    description: null,
-  },
-] as const;
-
 export const publicRepositoryCount = 28;

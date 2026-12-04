@@ -3,6 +3,7 @@ import styles from "./optional-link.module.scss";
 
 export default function OptionalLink({
   label,
+  ariaLabel,
   href,
   className,
   showValue = false,
@@ -12,6 +13,7 @@ export default function OptionalLink({
   tabIndex,
 }: {
   label: string;
+  ariaLabel?: string;
   href: ContentLink;
   className?: string;
   showValue?: boolean;
@@ -47,7 +49,7 @@ export default function OptionalLink({
       tabIndex={tabIndex}
       data-underline-sweep={underlineSweep || undefined}
       data-scramble={scramble}
-      aria-label={scramble ? label : undefined}
+      aria-label={ariaLabel ?? (scramble ? label : undefined)}
       target={opensNewTab ? "_blank" : undefined}
       rel={opensNewTab ? "noreferrer" : undefined}
     >

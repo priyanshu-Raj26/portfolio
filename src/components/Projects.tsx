@@ -85,6 +85,7 @@ export default function Projects() {
       <div
         className={styles.projectDetails}
         aria-label="Project details"
+        role="group"
         data-reveal-details
       >
         {projects.map((project) => (

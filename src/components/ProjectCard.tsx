@@ -59,16 +59,19 @@ export default function ProjectCard({
         <div className={styles.projectLinks}>
           <OptionalLink
             label="Live"
+            ariaLabel={`${project.name} live demo`}
             href={project.links.live}
             tabIndex={duplicate ? -1 : undefined}
           />
           <OptionalLink
             label="Code"
+            ariaLabel={`${project.name} source code on GitHub`}
             href={project.links.code}
             tabIndex={duplicate ? -1 : undefined}
           />
           <ProjectDetailsLink
             detailsId={detailsId}
+            ariaLabel={`${project.name} details`}
             tabIndex={duplicate ? -1 : undefined}
           />
         </div>

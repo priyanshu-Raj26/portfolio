@@ -4,7 +4,7 @@
 
 🌐 **Live portfolio:** [www.priyanshuraj.dev](https://www.priyanshuraj.dev)
 
-![Portfolio preview](source-photos/preview.png)
+![Portfolio preview](docs/preview.png)
 
 ---
 
@@ -57,14 +57,14 @@ npm run dev
 
 ### 📜 Available npm scripts
 
-| Script | Description |
-| --- | --- |
-| `npm run dev` | 💻 Start the Next.js development server. |
-| `npm run build` | 🏗️ Create a production build. |
-| `npm run start` | 🚀 Serve the production build. |
-| `npm run lint` | 🧹 Run ESLint. |
-| `npm run type-check` | ✅ Run the TypeScript compiler without emitting files. |
-| `npm run photos` | 🖼️ Process source photos with Sharp and regenerate the image manifest. |
+| Script               | Description                                                            |
+| -------------------- | ---------------------------------------------------------------------- |
+| `npm run dev`        | 💻 Start the Next.js development server.                               |
+| `npm run build`      | 🏗️ Create a production build.                                          |
+| `npm run start`      | 🚀 Serve the production build.                                         |
+| `npm run lint`       | 🧹 Run ESLint.                                                         |
+| `npm run type-check` | ✅ Run the TypeScript compiler without emitting files.                 |
+| `npm run photos`     | 🖼️ Process source photos with Sharp and regenerate the image manifest. |
 
 ## 🗂️ Project structure
 

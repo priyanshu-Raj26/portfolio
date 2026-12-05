@@ -46,8 +46,9 @@ function renderLinks(): string[] {
       return [];
     }
 
+    const label = entry.label === "Email" ? value : entry.label;
     return [
-      `- ${markdownLink(entry.label, entry.label === "Email" ? `mailto:${value}` : value)}`,
+      `- ${markdownLink(label, entry.label === "Email" ? `mailto:${value}` : value)}`,
     ];
   });
 }
@@ -214,6 +215,7 @@ export function renderProfileMarkdown(title = profile.name): string {
 }
 
 export function renderLlmsIndex(): string {
+  const email = profileLink("Email");
   const github = profileLink("GitHub");
   const linkedIn = profileLink("LinkedIn");
   const leetCode = profileLink("LeetCode");
@@ -235,6 +237,7 @@ export function renderLlmsIndex(): string {
     `Portfolio: ${markdownLink("Full profile", "/about.md")}`,
     "",
     "## Key links",
+    ...(email ? [`- ${markdownLink(email, `mailto:${email}`)}`] : []),
     ...(github ? [`- ${markdownLink("GitHub", github)}`] : []),
     ...(linkedIn ? [`- ${markdownLink("LinkedIn", linkedIn)}`] : []),
     ...(leetCode ? [`- ${markdownLink("LeetCode", leetCode)}`] : []),

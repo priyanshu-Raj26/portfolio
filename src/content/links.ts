@@ -8,7 +8,7 @@ const sourceLink = (value: string) => ({
 export const links: LinkEntry[] = [
   {
     label: "Email",
-    href: sourceLink("er.priyansu@gmail.com"),
+    href: sourceLink("praj.work26@gmail.com"),
   },
   {
     label: "GitHub",

@@ -91,7 +91,7 @@ Deploy the repository with Vercel using the standard Next.js build.
 
 ## 📬 Contact
 
-- ✉️ Email: [er.priyansu@gmail.com](mailto:er.priyansu@gmail.com)
+- ✉️ Email: [praj.work26@gmail.com](mailto:praj.work26@gmail.com)
 - 🐙 [GitHub](https://github.com/priyanshu-Raj26)
 - 💼 [LinkedIn](https://www.linkedin.com/in/priyanshu~raj/)
 - 🧩 [LeetCode](https://leetcode.com/u/Priyanshu_Raj26/)
